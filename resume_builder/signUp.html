@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – ResumeForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #e94560;
+      --gold: #f5a623;
+      --gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; min-height: 100vh; display: flex; background: #f0f2f5; }
+    .auth-left {
+      flex: 1; background: var(--gradient);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 60px 50px; position: relative; overflow: hidden;
+    }
+    .auth-left::before {
+      content: ''; position: absolute; top: -30%; right: -30%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(233,69,96,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .auth-left-content { position: relative; z-index: 1; text-align: center; max-width: 380px; }
+    .brand-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: #fff; font-weight: 900; margin-bottom: 50px;
+      text-decoration: none; display: block;
+    }
+    .brand-logo span { color: var(--accent); }
+    .auth-left h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; margin-bottom: 16px; line-height: 1.3; }
+    .auth-left p { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.7; margin-bottom: 40px; }
+    .left-badges { display: flex; flex-direction: column; gap: 12px; }
+    .left-badge {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 12px 16px;
+    }
+    .left-badge i { color: var(--gold); font-size: 1.1rem; }
+    .left-badge span { color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+    .auth-right {
+      width: 500px; display: flex; align-items: center; justify-content: center;
+      padding: 40px 50px; background: #fff;
+    }
+    .auth-form-wrap { width: 100%; max-width: 400px; }
+    .auth-form-wrap h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 8px; }
+    .subtitle { color: #6b7280; font-size: 0.95rem; margin-bottom: 36px; }
+    .subtitle a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 500; color: #374151; margin-bottom: 8px; }
+    .input-wrap { position: relative; }
+    .input-wrap i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 0.95rem; }
+    .input-wrap input {
+      width: 100%; padding: 13px 15px 13px 42px;
+      border: 1.5px solid #e5e7eb; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      transition: all 0.25s; outline: none; color: var(--primary);
+    }
+    .input-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(233,69,96,0.1); }
+    .eye-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      cursor: pointer; color: #9ca3af; left: auto; background: none; border: none; padding: 0;
+    }
+    /* Password strength */
+    .pwd-strength { margin-top: 8px; }
+    .strength-bar { display: flex; gap: 4px; margin-bottom: 4px; }
+    .strength-seg { flex: 1; height: 4px; border-radius: 2px; background: #e5e7eb; transition: background 0.3s; }
+    .strength-label { font-size: 0.78rem; color: #9ca3af; }
+    .submit-btn {
+      width: 100%; padding: 14px; background: var(--accent); color: #fff;
+      border: none; border-radius: 12px; font-size: 1rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.3s; margin-top: 8px;
+    }
+    .submit-btn:hover { background: #c73652; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(233,69,96,0.35); }
+    .terms { font-size: 0.82rem; color: #9ca3af; margin-top: 14px; text-align: center; }
+    .auth-switch { text-align: center; margin-top: 22px; font-size: 0.9rem; color: #6b7280; }
+    .auth-switch a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .error-msg {
+      background: rgba(233,69,96,0.08); border: 1px solid rgba(233,69,96,0.2);
+      color: var(--accent); border-radius: 10px; padding: 12px 16px;
+      font-size: 0.9rem; margin-bottom: 18px; display: none;
+    }
+    .error-msg.show { display: block; }
+    .success-msg {
+      background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+      color: #059669; border-radius: 10px; padding: 12px 16px;
+      font-size: 0.9rem; margin-bottom: 18px; display: none;
+    }
+    .success-msg.show { display: block; }
+    .back-home { display: inline-flex; align-items: center; gap: 6px; color: #6b7280; font-size: 0.85rem; text-decoration: none; margin-bottom: 30px; transition: color 0.2s; }
+    .back-home:hover { color: var(--accent); }
+    @media (max-width: 900px) { .auth-left { display: none; } .auth-right { width: 100%; padding: 40px 24px; } }
+    @media (max-width: 480px) { .auth-right { padding: 30px 20px; } }
+  </style>
+</head>
+<body>
+
+<div class="auth-left">
+  <div class="auth-left-content">
+    <a href="index.html" class="brand-logo">Resume<span>Forge</span></a>
+    <h2>Start Your Career Journey Today</h2>
+    <p>Create a free account and build a resume that actually gets you hired.</p>
+    <div class="left-badges">
+      <div class="left-badge"><i class="fa-solid fa-infinity"></i><span>Free forever, no credit card</span></div>
+      <div class="left-badge"><i class="fa-solid fa-shield-halved"></i><span>Your data stays private</span></div>
+      <div class="left-badge"><i class="fa-solid fa-clock"></i><span>Resume ready in 10 minutes</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="auth-right">
+  <div class="auth-form-wrap">
+    <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    <h1>Create Account</h1>
+    <p class="subtitle">Already have an account? <a href="login.html">Sign In</a></p>
+
+    <div class="error-msg" id="errorMsg"><i class="fa-solid fa-circle-exclamation"></i> <span id="errorText"></span></div>
+    <div class="success-msg" id="successMsg"><i class="fa-solid fa-circle-check"></i> Account created! Redirecting to login...</div>
+
+    <form onsubmit="handleSignUp(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="newUsername" placeholder="Your full name" required autocomplete="off" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email <span style="color:#9ca3af; font-weight:400">(optional)</span></label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" id="email" placeholder="your@email.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="newPassword" placeholder="Min. 8 characters" required oninput="checkStrength(this.value)" />
+          <button type="button" class="eye-toggle" onclick="togglePwd('newPassword', this)">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <div class="pwd-strength">
+          <div class="strength-bar">
+            <div class="strength-seg" id="s1"></div>
+            <div class="strength-seg" id="s2"></div>
+            <div class="strength-seg" id="s3"></div>
+            <div class="strength-seg" id="s4"></div>
+          </div>
+          <div class="strength-label" id="strengthLabel">Enter a password</div>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn"><i class="fa-solid fa-user-plus"></i> Create Free Account</button>
+      <p class="terms">By signing up, you agree to use this tool for legitimate purposes.</p>
+    </form>
+    <div class="auth-switch">Already have an account? <a href="login.html">Login</a></div>
+  </div>
+</div>
+
+<script>
+  function togglePwd(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') { input.type = 'text'; icon.className = 'fa-solid fa-eye-slash'; }
+    else { input.type = 'password'; icon.className = 'fa-solid fa-eye'; }
+  }
+
+  function checkStrength(pwd) {
+    let score = 0;
+    if (pwd.length >= 8) score++;
+    if (/[A-Z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+    const colors = ['', '#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('s' + i).style.background = i <= score ? colors[score] : '#e5e7eb';
+    }
+    document.getElementById('strengthLabel').textContent = score > 0 ? labels[score] + ' password' : 'Enter a password';
+    document.getElementById('strengthLabel').style.color = colors[score] || '#9ca3af';
+  }
+
+  function handleSignUp(e) {
+    e.preventDefault();
+    const fname = document.getElementById('newUsername').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pwd = document.getElementById('newPassword').value;
+    const errorMsg = document.getElementById('errorMsg');
+    const errorText = document.getElementById('errorText');
+    const successMsg = document.getElementById('successMsg');
+
+    errorMsg.classList.remove('show');
+    successMsg.classList.remove('show');
+
+    if (!fname) { errorText.textContent = 'Please enter your name.'; errorMsg.classList.add('show'); return; }
+    if (pwd.length < 8) { errorText.textContent = 'Password must be at least 8 characters.'; errorMsg.classList.add('show'); return; }
+
+    let formData = JSON.parse(localStorage.getItem('formData')) || [];
+    const exists = formData.some(d => d.fname === fname);
+    if (exists) { errorText.textContent = 'This username is already taken. Please choose another.'; errorMsg.classList.add('show'); return; }
+
+    formData.push({ fname, email, pwd });
+    localStorage.setItem('formData', JSON.stringify(formData));
+    successMsg.classList.add('show');
+    setTimeout(() => location.href = 'login.html', 1800);
+  }
+</script>
+</body>
+</html>
