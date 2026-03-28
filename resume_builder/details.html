@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build Resume – ResumeForge</title>
+  <title>Build Resume – ResumeBuilder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -283,7 +283,7 @@
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <a href="index.html" class="topbar-brand">Resume<span>Forge</span></a>
+  <a href="index.html" class="topbar-brand">Resume<span>Builder</span></a>
   <div class="topbar-btns">
     <a href="index.html" class="topbar-btn btn-home"><i class="fa-solid fa-house"></i> Home</a>
     <button class="topbar-btn btn-preview" onclick="generateResume()"><i class="fa-solid fa-eye"></i> Preview Resume</button>
@@ -313,7 +313,7 @@
       </div>
       <div class="section-body open" id="body-about">
         <div class="row-3">
-          <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" id="name" placeholder="Riya Vijayvargiya" /></div>
+          <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" id="name" placeholder="Fullname" /></div>
           <div class="field"><label>Phone Number <span class="req">*</span></label><input type="text" id="phoneNumber" placeholder="+91 98765 43210" /></div>
           <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" id="email" placeholder="you@email.com" /></div>
         </div>
@@ -361,11 +361,11 @@
             <div class="row-3">
               <div class="field"><label>School / College</label><input type="text" class="school" placeholder="ABC University" /></div>
               <div class="field"><label>Degree / Course</label><input type="text" class="degree" placeholder="B.Tech Computer Science" /></div>
-              <div class="field"><label>Board / University</label><input type="text" class="board" placeholder="CBSE / RGPV" /></div>
+              <div class="field"><label>Board / University</label><input type="text" class="board" placeholder="CBSE / RBSE / OTHER" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>Year of Completion</label><input type="text" class="year" placeholder="2024" /></div>
-              <div class="field"><label>Percentage / GPA</label><input type="text" class="percentage" placeholder="85% / 8.5 CGPA" /></div>
+              <div class="field"><label>Year of Completion</label><input type="text" class="year" placeholder="2026" /></div>
+              <div class="field"><label>Percentage / CGPA</label><input type="text" class="percentage" placeholder="85% / 8.5 CGPA" /></div>
             </div>
           </div>
         </div>
@@ -561,12 +561,12 @@
       </div>
       <div class="row-3">
         <div class="field"><label>School / College</label><input type="text" class="school" placeholder="ABC University" /></div>
-        <div class="field"><label>Degree / Course</label><input type="text" class="degree" placeholder="B.Tech CS" /></div>
-        <div class="field"><label>Board</label><input type="text" class="board" placeholder="CBSE / RGPV" /></div>
+        <div class="field"><label>Degree / Course</label><input type="text" class="degree" placeholder="B.Tech Computer Science" /></div>
+        <div class="field"><label>Board</label><input type="text" class="board" placeholder="CBSE / RBSE / OTHER" /></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>Year</label><input type="text" class="year" placeholder="2024" /></div>
-        <div class="field"><label>Percentage / GPA</label><input type="text" class="percentage" placeholder="85%" /></div>
+        <div class="field"><label>Year</label><input type="text" class="year" placeholder="2026" /></div>
+        <div class="field"><label>Percentage / CGPA</label><input type="text" class="percentage" placeholder="85% / 8.5 CGPA" /></div>
       </div>`;
     document.getElementById('eduEntries').appendChild(div);
     showToast('Education entry added');
@@ -583,10 +583,10 @@
       <div class="row-3">
         <div class="field"><label>Job Title</label><input type="text" class="jobTitle" placeholder="Software Engineer" /></div>
         <div class="field"><label>Company</label><input type="text" class="company" placeholder="Tech Corp" /></div>
-        <div class="field"><label>Location</label><input type="text" class="location" placeholder="Pune, India" /></div>
+        <div class="field"><label>Location</label><input type="text" class="location" placeholder="Bhilwara, Rajasthan, India" /></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>Duration</label><input type="text" class="jobYear" placeholder="Jan 2022 – Dec 2023" /></div>
+        <div class="field"><label>Duration</label><input type="text" class="jobYear" placeholder="Jan 2023 – Dec 2025" /></div>
         <div class="field"><label>Description</label><input type="text" class="jobDescription" placeholder="Built REST APIs, improved performance by 40%..." /></div>
       </div>`;
     document.getElementById('expEntries').appendChild(div);
@@ -619,7 +619,7 @@
         <button class="remove-entry" onclick="this.closest('.entry-card').remove(); updateProgress()"><i class="fa-solid fa-trash"></i> Remove</button>
       </div>
       <div class="row-2">
-        <div class="field"><label>Title</label><input type="text" class="achTitle" placeholder="1st Place – Hackathon 2023" /></div>
+        <div class="field"><label>Title</label><input type="text" class="achTitle" placeholder="1st Place – Hackathon 2025" /></div>
         <div class="field"><label>Details</label><input type="text" class="achDesc" placeholder="Hosted by IIT Bombay, 500+ teams..." /></div>
       </div>`;
     document.getElementById('achEntries').appendChild(div);
